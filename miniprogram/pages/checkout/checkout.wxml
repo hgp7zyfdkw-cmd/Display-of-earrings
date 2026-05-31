@@ -1,0 +1,63 @@
+<view class="page-checkout">
+  <!-- 订单商品 -->
+  <view class="section">
+    <text class="section-title">订单商品</text>
+    <view class="order-items">
+      <view wx:for="{{selectedItems}}" wx:key="_id" class="order-item">
+        <image class="oi-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="oi-info">
+          <text class="oi-name">{{item.name}}</text>
+          <text class="oi-qty">×{{item.quantity}}</text>
+        </view>
+        <text class="oi-price">¥{{item.formattedSubtotal}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格明细 -->
+  <view class="section">
+    <text class="section-title">价格明细</text>
+    <view class="price-detail">
+      <view class="pd-row">
+        <text>商品总额</text>
+        <text>¥{{formattedOriginal}}</text>
+      </view>
+      <view wx:if="{{discountDesc}}" class="pd-row discount-row">
+        <text>优惠</text>
+        <text class="discount-val">{{discountDesc}}</text>
+      </view>
+      <view class="pd-row total-row">
+        <text>实付金额</text>
+        <text class="final-price">¥{{formattedFinal}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 客服联系 -->
+  <view class="section">
+    <text class="section-title">客服微信</text>
+    <view class="contact-row">
+      <text class="contact-text">{{customerServiceContact}}</text>
+      <view class="btn-copy" bindtap="onCopyContact">复制</view>
+    </view>
+  </view>
+
+  <!-- 提交订单 -->
+  <view class="submit-section safe-bottom">
+    <text class="submit-total">实付：¥{{formattedFinal}}</text>
+    <view class="btn-submit" bindtap="onSubmitOrder">提交订单</view>
+  </view>
+
+  <!-- 收款码弹窗 -->
+  <view wx:if="{{showPaymentModal}}" class="modal-mask" bindtap="onCloseModal">
+    <view class="modal-card" catchtap="noop">
+      <text class="modal-title">请扫码支付</text>
+      <image class="payment-qr" src="{{paymentQRUrl || '/images/payment-qr.png'}}" mode="aspectFit" />
+      <text class="modal-amount">¥{{formattedFinal}}</text>
+      <text class="modal-hint">支付完成后请联系客服确认订单</text>
+      <text class="modal-contact">{{customerServiceContact}}</text>
+      <view class="btn-done" bindtap="onConfirmPaid">我已完成支付</view>
+      <view class="btn-close-modal" bindtap="onCloseModal">暂不支付</view>
+    </view>
+  </view>
+</view>

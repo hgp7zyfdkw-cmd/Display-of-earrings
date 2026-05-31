@@ -1,0 +1,96 @@
+.page-admin-discounts {
+  min-height: 100vh;
+  background: #FEF9F0;
+  padding-bottom: 80rpx;
+}
+.section {
+  margin: 24rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4A4A4A;
+  margin-bottom: 20rpx;
+}
+.empty-hint {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #B0B0B0;
+  font-size: 26rpx;
+}
+.rule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F5F2ED;
+}
+.rule-type {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  background: #E8F2F7;
+  color: #8BAFC4;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  margin-right: 12rpx;
+}
+.rule-desc {
+  font-size: 26rpx;
+  color: #4A4A4A;
+}
+.rule-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.rule-delete {
+  font-size: 22rpx;
+  color: #E88B7A;
+}
+.form-group {
+  margin-bottom: 20rpx;
+}
+.form-label {
+  display: block;
+  font-size: 24rpx;
+  color: #B0B0B0;
+  margin-bottom: 8rpx;
+}
+.form-input {
+  padding: 16rpx 20rpx;
+  background: #F5F2ED;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+}
+.type-tabs {
+  display: flex;
+  gap: 16rpx;
+}
+.type-tab {
+  flex: 1;
+  padding: 20rpx 0;
+  text-align: center;
+  background: #F5F2ED;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #8C8C8C;
+}
+.type-tab.active {
+  background: #B8D4E3;
+  color: #fff;
+}
+.btn-save-rule {
+  margin-top: 24rpx;
+  padding: 22rpx 0;
+  background: #B8D4E3;
+  color: #fff;
+  text-align: center;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+.btn-save-rule:active {
+  background: #8BAFC4;
+}

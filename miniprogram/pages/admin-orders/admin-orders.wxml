@@ -1,0 +1,36 @@
+<view class="page-admin-orders">
+  <!-- 状态筛选 -->
+  <view class="filter-bar">
+    <view class="filter-tab {{currentStatus === '' ? 'active' : ''}}" bindtap="onFilterStatus" data-status="">全部</view>
+    <view class="filter-tab {{currentStatus === 'pending' ? 'active' : ''}}" bindtap="onFilterStatus" data-status="pending">待处理</view>
+    <view class="filter-tab {{currentStatus === 'paid' ? 'active' : ''}}" bindtap="onFilterStatus" data-status="paid">已支付</view>
+    <view class="filter-tab {{currentStatus === 'completed' ? 'active' : ''}}" bindtap="onFilterStatus" data-status="completed">已完成</view>
+  </view>
+
+  <view wx:if="{{orders.length === 0}}" class="empty-hint">暂无订单</view>
+
+  <view wx:for="{{orders}}" wx:key="_id" class="order-card">
+    <view class="order-header">
+      <text class="order-no">{{item.orderNo}}</text>
+      <text class="order-status status-{{item.status}}">
+        {{item.status === 'pending' ? '待处理' : item.status === 'paid' ? '已支付' : '已完成'}}
+      </text>
+    </view>
+    <view wx:for="{{item.items}}" wx:key="_id" wx:for-item="i" class="order-item">
+      <text class="oi-name">{{i.name}} ×{{i.quantity}}</text>
+      <text class="oi-price">¥{{i.formattedPrice}}</text>
+    </view>
+    <view wx:if="{{item.discountDescription}}" class="order-discount">{{item.discountDescription}}</view>
+    <view class="order-footer">
+      <text class="order-time">{{item.formattedTime}}</text>
+      <text class="order-total">实付：¥{{item.formattedFinalPrice}}</text>
+    </view>
+    <view wx:if="{{item.status === 'pending'}}" class="order-actions">
+      <view class="order-btn paid" bindtap="onMarkPaid" data-id="{{item._id}}">标记已支付</view>
+      <view class="order-btn completed" bindtap="onMarkCompleted" data-id="{{item._id}}">标记已完成</view>
+    </view>
+    <view wx:if="{{item.status === 'paid'}}" class="order-actions">
+      <view class="order-btn completed" bindtap="onMarkCompleted" data-id="{{item._id}}">标记已完成</view>
+    </view>
+  </view>
+</view>

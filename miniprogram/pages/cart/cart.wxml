@@ -1,0 +1,38 @@
+<view class="page-cart">
+  <view wx:if="{{cart.length > 0}}" class="cart-list">
+    <cart-item
+      wx:for="{{cart}}"
+      wx:key="_id"
+      item="{{item}}"
+      bindtoggle="onToggleSelect"
+      bindchangeQty="onChangeQty" />
+  </view>
+
+  <view wx:else class="empty-state">
+    <text>购物车是空的</text>
+    <text class="empty-hint">去浏览页面挑选心仪的耳钉吧</text>
+    <view class="btn-go-shop" bindtap="goShop">去逛逛</view>
+  </view>
+
+  <!-- 优惠信息 -->
+  <view wx:if="{{cart.length > 0 && discountDescription}}" class="discount-bar">
+    <text class="discount-icon">🎉</text>
+    <text class="discount-text">{{discountDescription}}</text>
+  </view>
+
+  <!-- 底部结算栏 -->
+  <view wx:if="{{cart.length > 0}}" class="bottom-bar safe-bottom">
+    <view class="select-all" bindtap="onToggleAll">
+      <image src="{{allSelected ? '/images/checkbox-checked.png' : '/images/checkbox.png'}}" />
+      <text>全选</text>
+    </view>
+    <view class="total-info">
+      <text class="total-label">合计：</text>
+      <text class="total-price">¥{{formattedFinalPrice}}</text>
+      <text wx:if="{{originalTotal > finalTotal}}" class="total-original">¥{{formattedOriginalPrice}}</text>
+    </view>
+    <view class="btn-checkout {{selectedCount === 0 ? 'disabled' : ''}}" bindtap="onCheckout">
+      <text>结算({{selectedCount}})</text>
+    </view>
+  </view>
+</view>

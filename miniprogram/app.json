@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/tryon/tryon",
+    "pages/cart/cart",
+    "pages/checkout/checkout",
+    "pages/admin/admin",
+    "pages/admin-earrings/admin-earrings",
+    "pages/admin-discounts/admin-discounts",
+    "pages/admin-orders/admin-orders"
+  ],
+  "window": {
+    "backgroundColor": "#FEF9F0",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FEF9F0",
+    "navigationBarTitleText": "耳钉展示",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#8BAFC4",
+    "backgroundColor": "#FEF9F0",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "浏览",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/tryon/tryon",
+        "text": "试戴",
+        "iconPath": "images/tab-tryon.png",
+        "selectedIconPath": "images/tab-tryon-active.png"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车",
+        "iconPath": "images/tab-cart.png",
+        "selectedIconPath": "images/tab-cart-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}

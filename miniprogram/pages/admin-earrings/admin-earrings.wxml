@@ -1,0 +1,80 @@
+<view class="page-admin-earrings">
+  <!-- 基础设置区域 -->
+  <view class="section settings-section">
+    <text class="section-title">基础设置</text>
+    <view class="setting-row">
+      <text>收款码图片</text>
+      <view class="btn-upload" bindtap="onUploadPaymentQR">上传收款码</view>
+    </view>
+    <view class="setting-row">
+      <text>客服联系方式</text>
+      <input class="setting-input" value="{{customerContact}}" bindinput="onContactInput" placeholder="微信号或手机号" />
+    </view>
+    <view class="btn-save-settings" bindtap="onSaveSettings">保存设置</view>
+  </view>
+
+  <!-- 耳钉列表 -->
+  <view class="section">
+    <text class="section-title">耳钉列表 ({{earrings.length}}款)</text>
+    <view class="earring-list">
+      <view wx:for="{{earrings}}" wx:key="_id" class="admin-earring-item">
+        <image class="aei-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="aei-info">
+          <text class="aei-name">{{item.name}}</text>
+          <text class="aei-price">¥{{item.formattedPrice}}</text>
+        </view>
+        <view class="aei-actions">
+          <text class="aei-action" bindtap="onEdit" data-earring="{{item}}">编辑</text>
+          <text class="aei-action delete" bindtap="onDelete" data-id="{{item._id}}">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新增耳钉按钮 -->
+  <view class="btn-add" bindtap="onAddNew">+ 新增耳钉</view>
+
+  <!-- 编辑/新增弹窗 -->
+  <view wx:if="{{showEditModal}}" class="modal-mask" bindtap="onCloseEditModal">
+    <view class="modal-card edit-modal" catchtap="noop">
+      <text class="modal-title">{{editingId ? '编辑耳钉' : '新增耳钉'}}</text>
+      <scroll-view class="edit-form" scroll-y>
+        <view class="form-group">
+          <text class="form-label">名称</text>
+          <input class="form-input" value="{{formData.name}}" bindinput="onFormFieldChange" data-field="name" placeholder="耳钉名称" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">价格 (元)</text>
+          <input class="form-input" type="digit" value="{{formData.priceYuan}}" bindinput="onFormFieldChange" data-field="priceYuan" placeholder="如 39.90" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">展示图</text>
+          <view class="form-img-row">
+            <image wx:if="{{formData.image}}" class="form-preview" src="{{formData.image}}" mode="aspectFill" />
+            <view class="btn-upload-sm" bindtap="onUploadImage">上传图片</view>
+          </view>
+        </view>
+        <view class="form-group">
+          <text class="form-label">实际宽度 (mm)</text>
+          <input class="form-input" type="digit" value="{{formData.width}}" bindinput="onFormFieldChange" data-field="width" placeholder="参考宽度" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">实际高度 (mm)</text>
+          <input class="form-input" type="digit" value="{{formData.height}}" bindinput="onFormFieldChange" data-field="height" placeholder="参考高度" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">显示比例</text>
+          <input class="form-input" type="digit" value="{{formData.scaleRatio}}" bindinput="onFormFieldChange" data-field="scaleRatio" placeholder="默认1.0，越大在耳模上越大" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">描述</text>
+          <textarea class="form-textarea" value="{{formData.description}}" bindinput="onFormFieldChange" data-field="description" placeholder="耳钉描述（选填）" />
+        </view>
+      </scroll-view>
+      <view class="edit-btns">
+        <view class="edit-btn cancel" bindtap="onCloseEditModal">取消</view>
+        <view class="edit-btn save" bindtap="onSaveEarring">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "earring-card": "/components/earring-card/earring-card"
+  },
+  "navigationBarTitleText": "耳钉展示"
+}

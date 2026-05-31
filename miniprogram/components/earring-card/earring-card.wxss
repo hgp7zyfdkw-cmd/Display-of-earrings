@@ -1,0 +1,55 @@
+.earring-card {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+}
+.earring-card:active {
+  transform: scale(0.97);
+}
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  background: #FAFAF8;
+  overflow: hidden;
+}
+.card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.badge-new {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  background: #B8D4E3;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+.card-info {
+  padding: 16rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.card-name {
+  font-size: 26rpx;
+  color: #4A4A4A;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-price {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #D4887A;
+}
+.price-symbol {
+  font-size: 22rpx;
+}

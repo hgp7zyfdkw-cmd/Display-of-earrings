@@ -1,0 +1,15 @@
+<view class="cart-item">
+  <view class="checkbox" bindtap="onToggleSelect">
+    <image src="{{item.selected ? '/images/checkbox-checked.png' : '/images/checkbox.png'}}" />
+  </view>
+  <image class="item-img" src="{{item.image}}" mode="aspectFill" />
+  <view class="item-info">
+    <text class="item-name">{{item.name}}</text>
+    <text class="item-price">¥{{formattedPrice}}</text>
+  </view>
+  <view class="item-qty">
+    <view class="qty-btn" bindtap="onDecrease">-</view>
+    <text class="qty-num">{{item.quantity}}</text>
+    <view class="qty-btn" bindtap="onIncrease">+</view>
+  </view>
+</view>

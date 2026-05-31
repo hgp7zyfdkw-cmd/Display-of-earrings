@@ -1,0 +1,38 @@
+<view class="page-admin-discounts">
+  <view class="section">
+    <text class="section-title">优惠规则列表</text>
+    <view wx:if="{{rules.length === 0}}" class="empty-hint">暂无优惠规则</view>
+    <view wx:for="{{rules}}" wx:key="_id" class="rule-item">
+      <view class="rule-info">
+        <text class="rule-type">{{item.type === 'discount' ? '满减' : '包邮'}}</text>
+        <text class="rule-desc">
+          {{item.type === 'discount' ? '满¥' + item.formattedThreshold + ' 减¥' + item.formattedDiscount : '满¥' + item.formattedThreshold + ' 包邮'}}
+        </text>
+      </view>
+      <view class="rule-actions">
+        <switch checked="{{item.isActive}}" bindchange="onToggleActive" data-id="{{item._id}}" color="#B8D4E3" />
+        <text class="rule-delete" bindtap="onDelete" data-id="{{item._id}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">添加规则</text>
+    <view class="form-group">
+      <text class="form-label">类型</text>
+      <view class="type-tabs">
+        <view class="type-tab {{ruleType === 'discount' ? 'active' : ''}}" bindtap="onSwitchType" data-type="discount">满减</view>
+        <view class="type-tab {{ruleType === 'free_shipping' ? 'active' : ''}}" bindtap="onSwitchType" data-type="free_shipping">包邮</view>
+      </view>
+    </view>
+    <view class="form-group">
+      <text class="form-label">满（元）</text>
+      <input class="form-input" type="digit" value="{{thresholdYuan}}" bindinput="onThresholdInput" placeholder="如 199" />
+    </view>
+    <view wx:if="{{ruleType === 'discount'}}" class="form-group">
+      <text class="form-label">减（元）</text>
+      <input class="form-input" type="digit" value="{{discountYuan}}" bindinput="onDiscountInput" placeholder="如 20" />
+    </view>
+    <view class="btn-save-rule" bindtap="onSaveRule">保存规则</view>
+  </view>
+</view>

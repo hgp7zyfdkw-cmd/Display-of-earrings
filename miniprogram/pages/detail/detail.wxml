@@ -1,0 +1,38 @@
+<view class="page-detail" wx:if="{{earring}}">
+  <!-- 大图 -->
+  <view class="image-section">
+    <image class="main-image" src="{{earring.image}}" mode="aspectFit" bindtap="onPreviewImage" />
+  </view>
+
+  <!-- 信息 -->
+  <view class="info-section">
+    <text class="earring-name">{{earring.name}}</text>
+    <view class="price-row">
+      <text class="earring-price">¥{{formattedPrice}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="size-row">
+      <text class="size-label">参考尺寸</text>
+      <text class="size-value">约 {{earring.width}}×{{earring.height}} mm（实际比例请参考试戴页）</text>
+    </view>
+    <view wx:if="{{earring.description}}" class="desc-row">
+      <text class="desc-label">描述</text>
+      <text class="desc-value">{{earring.description}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar safe-bottom">
+    <view class="btn-tryon" bindtap="goTryOn">
+      <text>🔍 试戴看效果</text>
+    </view>
+    <view class="btn-cart" bindtap="addToCart">
+      <text>加入购物车</text>
+    </view>
+  </view>
+
+  <!-- 加入成功提示 -->
+  <view wx:if="{{showToast}}" class="toast">
+    <text>已加入购物车 ✓</text>
+  </view>
+</view>

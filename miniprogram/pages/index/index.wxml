@@ -1,0 +1,38 @@
+<view class="page-index">
+  <!-- 顶部 -->
+  <view class="header">
+    <text class="header-title">耳钉精选</text>
+    <text class="header-sub">每一款都为你精心挑选</text>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <image class="search-icon" src="/images/search.png" mode="aspectFit" />
+    <input class="search-input" placeholder="搜索耳钉..." value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+    <text wx:if="{{keyword}}" class="search-clear" bindtap="onClearSearch">×</text>
+  </view>
+
+  <!-- 列表 -->
+  <view wx:if="{{earrings.length > 0}}" class="earring-grid">
+    <view class="grid-item" wx:for="{{earrings}}" wx:key="_id">
+      <earring-card earring="{{item}}" bindtap="onEarringTap" />
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{loading}}" class="empty-state">
+    <text>加载中...</text>
+  </view>
+  <view wx:elif="{{earrings.length === 0 && !loading}}" class="empty-state">
+    <text>暂无耳钉数据</text>
+    <text class="empty-hint">请先前往管理后台添加耳钉</text>
+  </view>
+
+  <!-- 管理入口 -->
+  <view class="admin-entry" bindtap="goAdmin">
+    <text class="admin-icon">⚙</text>
+    <text class="admin-text">管理后台</text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

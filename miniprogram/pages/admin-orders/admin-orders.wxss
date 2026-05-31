@@ -1,0 +1,113 @@
+.page-admin-orders {
+  min-height: 100vh;
+  background: #FEF9F0;
+  padding-bottom: 80rpx;
+}
+.filter-bar {
+  display: flex;
+  padding: 20rpx 24rpx;
+  gap: 16rpx;
+  background: #fff;
+  margin-bottom: 16rpx;
+}
+.filter-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  background: #F5F2ED;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #8C8C8C;
+}
+.filter-tab.active {
+  background: #B8D4E3;
+  color: #fff;
+}
+.empty-hint {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #B0B0B0;
+  font-size: 26rpx;
+}
+.order-card {
+  margin: 0 24rpx 20rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F5F2ED;
+}
+.order-no {
+  font-size: 24rpx;
+  color: #B0B0B0;
+  font-family: monospace;
+}
+.order-status {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+.status-pending { background: #FFF8E1; color: #E6A817; }
+.status-paid { background: #E8F2F7; color: #8BAFC4; }
+.status-completed { background: #E8F5E9; color: #81C784; }
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}
+.oi-name {
+  font-size: 26rpx;
+  color: #4A4A4A;
+}
+.oi-price {
+  font-size: 26rpx;
+  color: #8C8C8C;
+}
+.order-discount {
+  font-size: 22rpx;
+  color: #8BAFC4;
+  padding: 8rpx 0;
+}
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F5F2ED;
+  margin-top: 12rpx;
+}
+.order-time {
+  font-size: 22rpx;
+  color: #B0B0B0;
+}
+.order-total {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #D4887A;
+}
+.order-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F5F2ED;
+}
+.order-btn {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+.order-btn.paid {
+  background: #E8F2F7;
+  color: #8BAFC4;
+}
+.order-btn.completed {
+  background: #E8F5E9;
+  color: #81C784;
+}

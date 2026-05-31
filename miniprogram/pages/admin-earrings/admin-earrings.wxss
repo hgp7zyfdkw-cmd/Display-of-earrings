@@ -1,0 +1,206 @@
+.page-admin-earrings {
+  min-height: 100vh;
+  background: #FEF9F0;
+  padding-bottom: 80rpx;
+}
+.section {
+  margin: 24rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4A4A4A;
+  display: block;
+  margin-bottom: 20rpx;
+}
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F5F2ED;
+  font-size: 26rpx;
+  color: #4A4A4A;
+}
+.setting-input {
+  text-align: right;
+  font-size: 26rpx;
+  color: #8C8C8C;
+  flex: 1;
+  margin-left: 20rpx;
+}
+.btn-upload, .btn-upload-sm {
+  padding: 10rpx 28rpx;
+  background: #B8D4E3;
+  color: #fff;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+.btn-upload:active, .btn-upload-sm:active {
+  background: #8BAFC4;
+}
+.btn-save-settings {
+  margin-top: 20rpx;
+  padding: 16rpx 0;
+  background: #F5F2ED;
+  text-align: center;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #8BAFC4;
+}
+
+.admin-earring-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F5F2ED;
+}
+.aei-img {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  background: #FAFAF8;
+  flex-shrink: 0;
+}
+.aei-info {
+  flex: 1;
+  min-width: 0;
+}
+.aei-name {
+  display: block;
+  font-size: 26rpx;
+  color: #4A4A4A;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aei-price {
+  font-size: 24rpx;
+  color: #D4887A;
+}
+.aei-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+.aei-action {
+  font-size: 22rpx;
+  color: #8BAFC4;
+  padding: 4rpx 16rpx;
+  background: #F5F9FB;
+  border-radius: 8rpx;
+  text-align: center;
+}
+.aei-action.delete {
+  color: #E88B7A;
+  background: #FEF5F3;
+}
+
+.btn-add {
+  margin: 32rpx 24rpx;
+  padding: 24rpx 0;
+  background: #B8D4E3;
+  color: #fff;
+  text-align: center;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+.btn-add:active {
+  background: #8BAFC4;
+}
+
+/* 编辑弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.edit-modal {
+  width: 100%;
+  max-height: 85vh;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+}
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #4A4A4A;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+.edit-form {
+  flex: 1;
+  max-height: 60vh;
+}
+.form-group {
+  margin-bottom: 24rpx;
+}
+.form-label {
+  display: block;
+  font-size: 24rpx;
+  color: #B0B0B0;
+  margin-bottom: 8rpx;
+}
+.form-input {
+  padding: 16rpx 20rpx;
+  background: #F5F2ED;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #4A4A4A;
+}
+.form-textarea {
+  padding: 16rpx 20rpx;
+  background: #F5F2ED;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  min-height: 120rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+.form-img-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+.form-preview {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  background: #FAFAF8;
+}
+.edit-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+.edit-btn {
+  flex: 1;
+  padding: 22rpx 0;
+  text-align: center;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+.edit-btn.cancel {
+  background: #F5F2ED;
+  color: #8C8C8C;
+}
+.edit-btn.save {
+  background: #B8D4E3;
+  color: #fff;
+}

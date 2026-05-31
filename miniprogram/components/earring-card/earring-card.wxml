@@ -1,0 +1,12 @@
+<view class="earring-card" bindtap="onTap">
+  <view class="card-img-wrap">
+    <image class="card-img" src="{{earring.image}}" mode="aspectFill" lazy-load />
+    <view wx:if="{{earring.isNew}}" class="badge-new">NEW</view>
+  </view>
+  <view class="card-info">
+    <text class="card-name">{{earring.name}}</text>
+    <text class="card-price">
+      <text class="price-symbol">¥</text>{{formattedPrice}}
+    </text>
+  </view>
+</view>
